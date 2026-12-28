@@ -1,0 +1,32 @@
+name: Feature Request / RFC
+description: Propose a new protocol, plugin, capability, or architecture improvement
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: 背景与痛点
+      description: 你希望解决什么问题或满足什么使用场景？
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 建议方案
+      description: 简述接口、模块归属与设计思路（如是否需要新增独立嵌套子 go.mod）。
+    validations:
+      required: true
+  - type: checkboxes
+    id: gates
+    attributes:
+      label: 架构约束评估（可暂不勾选）
+      options:
+        - label: 不向 core/、plugin/ 根模块或 testing/argostest/ 引入第三方依赖
+        - label: 不引入 google.golang.org/grpc 或 connectrpc.com/connect（test/interop 除外）
+        - label: 不引入运行时全局可变单例或隐式环境变量读取
+        - label: 需要同步新增或更新 ADR
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: 备选方案或补充参考（可选）

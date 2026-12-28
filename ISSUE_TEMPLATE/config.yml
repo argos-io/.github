@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 文档中心（Docs Hub）
+    url: https://github.com/argos-io/argos/blob/master/docs/README.md
+    about: 浏览开发手册、API 速查、协议组装蓝图与 ADR 决策记录
+  - name: 安全漏洞私密上报（Security Advisories）
+    url: https://github.com/argos-io/argos/security/advisories/new
+    about: 请勿在公开 Issue 中披露安全漏洞

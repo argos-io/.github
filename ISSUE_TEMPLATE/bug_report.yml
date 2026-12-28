@@ -1,0 +1,62 @@
+name: Bug Report
+description: Report a bug, regression, race condition, or protocol interoperability issue
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈问题！若涉及安全漏洞，请勿在此提交，改用 [Security Advisories](https://github.com/argos-io/argos/security/advisories/new)。
+  - type: dropdown
+    id: module
+    attributes:
+      label: 受影响的模块 / 协议
+      options:
+        - core
+        - plugin/transport (http / tcp / stdio / ws / nats / kafka)
+        - plugin/codec (grpc / connect / mcp / httpjson / binary / cloudevents / json / proto / gzip)
+        - plugin/framer (lengthprefixed / ndjson / sse / wholebody)
+        - plugin/governance / security / naming / admin / config/yaml / telemetry/otel
+        - schema / cmd/argos
+        - testing/argostest
+        - test/interop / test/bench
+        - examples / docs
+        - other
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Go 版本与仓库 Commit / 版本
+      placeholder: "go1.27.5 / commit cfbf0aa"
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: 问题描述
+      description: 清晰描述发生了什么问题。
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: 复现步骤
+      description: 请尽量提供最小可复现代码或命令。
+      placeholder: |
+        1. Run `go test -race ...`
+        2. Observe error ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 期望行为 vs 实际行为
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: 日志与 argos doctor 输出（可选）
+      description: 粘贴相关错误堆栈或 `go run ./cmd/argos doctor --json` 输出（注意脱敏）。
+      render: text
